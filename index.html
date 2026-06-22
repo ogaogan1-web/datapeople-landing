@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data People — HR-аналитика, которая видит риски раньше вас</title>
+<meta name="description" content="DataPeople помогает крупным компаниям видеть, какие отделы и команды в зоне риска по увольнениям и выгоранию — и принимать решения, пока не поздно.">
+<link rel="icon" href="assets/datapeople-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14161F;
+    --ink-2:#1C1F2C;
+    --mist:#FFF0F5;
+    --paper:#FFFFFF;
+    --pulse:#FF1493;
+    --pulse-dim:rgba(255,20,147,0.16);
+    --pulse-text:#C2127A;
+    --calm:#1F9E86;
+    --calm-dim:rgba(31,158,134,0.16);
+    --calm-text:#146B5A;
+    --slate:#4A4A4A;
+    --fog:#9AA0B8;
+    --line:#F0CCDA;
+    --line-dark:rgba(255,255,255,0.12);
+    --display:'Comfortaa',sans-serif;
+    --body:'Nunito',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+    --container:1180px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body);
+    background:var(--mist);
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+  button,input{font-family:inherit;font-size:inherit;color:inherit}
+
+  :focus-visible{outline:2px solid var(--calm);outline-offset:3px;border-radius:2px}
+
+  .wrap{max-width:var(--container);margin:0 auto;padding-inline:clamp(20px,5vw,64px)}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;
+  }
+  .eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--pulse);flex:none;box-shadow:0 0 0 4px var(--pulse-dim)}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(20,22,31,.78);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:700;font-size:18px;color:#fff;letter-spacing:-.01em}
+  .logo-mark{width:34px;height:auto;flex:none}
+  .nav-cta{
+    font-family:var(--mono);font-weight:600;font-size:13px;
+    color:var(--ink);background:var(--pulse);
+    padding:11px 20px;border-radius:8px;
+    transition:transform .15s ease,box-shadow .15s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px var(--pulse-dim)}
+  .nav-link{font-family:var(--mono);font-size:13px;color:var(--fog);transition:color .15s ease}
+  .nav-link:hover{color:#fff}
+
+  /* ---------- HERO ---------- */
+  .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse 60% 50% at 80% 0%,rgba(255,20,147,0.10),transparent 60%),
+               radial-gradient(ellipse 50% 40% at 10% 10%,rgba(31,158,134,0.08),transparent 60%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;padding-top:clamp(64px,9vw,108px);padding-bottom:clamp(56px,8vw,96px)}
+  .hero-scenario{
+    font-family:var(--body);font-style:italic;font-size:14px;color:var(--fog);
+    margin-bottom:18px;max-width:42ch;
+    opacity:0;transform:translateY(8px);animation:rise .6s 0s ease forwards;
+  }
+  .hero-eyebrow{color:var(--pulse);margin-bottom:28px;opacity:0;transform:translateY(8px);animation:rise .6s .05s ease forwards}
+  .hero h1{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(34px,5.6vw,68px);
+    line-height:1.06;letter-spacing:-.015em;
+    max-width:30ch;
+  }
+  .hero h1 .line{display:block;overflow:hidden}
+  .hero h1 .line > span{display:block;opacity:0;transform:translateY(110%);animation:rise .7s ease forwards}
+  .hero h1 .line:nth-child(1) span{animation-delay:.15s}
+  .hero h1 .line:nth-child(2) span{animation-delay:.3s}
+  .hero h1 .accent{color:var(--pulse)}
+
+  .hero-sub{
+    margin-top:26px;max-width:46ch;
+    font-size:clamp(15px,1.6vw,18px);color:var(--fog);line-height:1.65;
+    opacity:0;transform:translateY(8px);animation:rise .6s .45s ease forwards;
+  }
+  .hero-fit{
+    margin-top:18px;display:flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:12.5px;color:var(--fog);
+    opacity:0;transform:translateY(8px);animation:rise .6s .55s ease forwards;
+  }
+  .hero-fit::before{content:'';width:14px;height:1px;background:var(--fog)}
+
+  .hero-actions{
+    margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:22px;
+    opacity:0;transform:translateY(8px);animation:rise .6s .65s ease forwards;
+  }
+  .btn-primary{
+    font-family:var(--mono);font-weight:600;font-size:14px;
+    background:var(--pulse);color:var(--ink);
+    padding:15px 28px;border-radius:9px;border:none;cursor:pointer;
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--pulse-dim)}
+  .link-secondary{
+    font-family:var(--mono);font-size:13px;color:var(--fog);
+    border-bottom:1px solid var(--line-dark);padding-bottom:2px;
+    transition:color .15s ease,border-color .15s ease;
+  }
+  .link-secondary:hover{color:#fff;border-color:#fff}
+
+  /* ---------- HERO STATS + INTEGRATIONS ---------- */
+  .hero-stats{
+    display:flex;flex-wrap:wrap;gap:32px;margin-top:40px;padding-top:28px;
+    border-top:1px solid var(--line-dark);
+    opacity:0;transform:translateY(8px);animation:rise .6s .7s ease forwards;
+  }
+  .hero-stat{display:flex;flex-direction:column;gap:4px}
+  .hero-stat-num{font-family:var(--display);font-weight:700;font-size:22px;color:var(--pulse)}
+  .hero-stat:nth-child(2) .hero-stat-num{color:var(--calm)}
+  .hero-stat-label{font-family:var(--mono);font-size:11px;color:var(--fog);letter-spacing:.02em;max-width:18ch}
+
+  .hero-integrations{
+    margin-top:40px;padding-top:24px;border-top:1px solid var(--line-dark);
+    display:flex;flex-wrap:wrap;align-items:center;gap:16px;
+    opacity:0;transform:translateY(8px);animation:rise .6s .95s ease forwards;
+  }
+  .hero-integrations-label{font-family:var(--mono);font-size:12px;color:var(--fog)}
+  .integration-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    font-family:var(--mono);font-size:12px;font-weight:600;color:#fff;
+    background:rgba(255,255,255,.06);border:1px solid var(--line-dark);
+    padding:7px 12px;border-radius:7px;letter-spacing:.02em;
+  }
+
+  /* ---------- PULSE VIZ ---------- */
+  .pulse-wrap{margin-top:clamp(56px,8vw,88px);opacity:0;animation:rise 1s .8s ease forwards}
+  .pulse{position:relative;padding-top:64px;padding-bottom:8px}
+  .pulse-row{display:flex;align-items:flex-end;gap:clamp(3px,.6vw,7px);height:46px}
+  .dot{
+    flex:1;min-width:3px;max-width:9px;border-radius:50%;background:var(--fog);
+    opacity:.45;height:9px;align-self:center;
+    transition:opacity .3s ease;
+  }
+  .dot--risk{background:var(--pulse);opacity:.9;animation:pulseDot 1.8s ease-in-out infinite}
+  .dot--risk-main{height:13px;box-shadow:0 0 0 5px var(--pulse-dim)}
+  .dot--calm{background:var(--calm);opacity:.85}
+  .dot--calm-main{height:12px;box-shadow:0 0 0 5px var(--calm-dim);animation:pulseDot 3.2s ease-in-out infinite}
+
+  .pulse-callout{
+    position:absolute;top:0;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    font-family:var(--mono);white-space:nowrap;
+  }
+  .pulse-callout::after{content:'';width:1px;height:30px;background:var(--line-dark);margin-top:2px}
+  .pulse-callout-tag{
+    font-size:11px;font-weight:600;letter-spacing:.04em;
+    padding:6px 10px;border-radius:6px;border:1px solid var(--line-dark);
+    background:rgba(255,255,255,.04);
+  }
+  .pulse-callout--risk .pulse-callout-tag{color:var(--pulse);border-color:rgba(255,20,147,.35)}
+  .pulse-callout--calm .pulse-callout-tag{color:var(--calm);border-color:rgba(31,158,134,.35)}
+
+  .pulse-caption{
+    margin-top:28px;font-size:13px;color:var(--fog);
+    border-top:1px solid var(--line-dark);padding-top:18px;
+  }
+
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+  @keyframes pulseDot{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.35);opacity:1}}
+
+  /* ---------- SECTION HEADERS (shared look, no shared layout class) ---------- */
+  .head-eyebrow{color:var(--pulse);margin-bottom:18px}
+  .head-eyebrow.on-dark{color:var(--pulse)}
+  h2{
+    font-family:var(--display);font-weight:700;letter-spacing:-.01em;
+    font-size:clamp(26px,3.6vw,42px);line-height:1.15;max-width:22ch;
+  }
+
+  /* ---------- BENEFITS ---------- */
+  .benefits{background:var(--mist);padding-top:clamp(80px,10vw,128px);padding-bottom:clamp(80px,10vw,128px)}
+  .benefits-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+  .benefits-head p{max-width:38ch;color:var(--slate);font-size:15px;line-height:1.6}
+
+  .benefit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .benefit-card{background:var(--paper);padding:36px;reveal:none}
+  .benefit-icon{width:34px;height:34px;margin-bottom:22px}
+  .benefit-card:nth-child(odd) .benefit-icon{color:var(--pulse)}
+  .benefit-card:nth-child(even) .benefit-icon{color:var(--calm)}
+  .benefit-card h3{font-family:var(--display);font-weight:600;font-size:19px;margin-bottom:12px;letter-spacing:-.005em}
+  .benefit-card p{color:var(--slate);font-size:14.5px;line-height:1.65;max-width:36ch}
+  .benefit-metric{
+    margin-top:22px;display:inline-flex;font-family:var(--mono);font-size:12.5px;font-weight:600;
+    letter-spacing:.03em;padding:5px 0;border-top:1px solid var(--line);padding-top:14px;width:100%;
+  }
+  .benefit-card:nth-child(odd) .benefit-metric{color:var(--pulse-text)}
+  .benefit-card:nth-child(even) .benefit-metric{color:var(--calm-text)}
+
+  /* ---------- IN ACTION (photo) ---------- */
+  .inaction{background:var(--paper);padding-top:clamp(72px,9vw,112px);padding-bottom:clamp(72px,9vw,112px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .inaction-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+  .inaction-img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+  .inaction-copy h2{margin-top:18px}
+  .inaction-copy p{margin-top:18px;color:var(--slate);font-size:15.5px;line-height:1.7;max-width:36ch}
+
+  /* ---------- ROI CALCULATOR ---------- */
+  .roi-calc{background:var(--paper);padding-top:clamp(72px,9vw,112px);padding-bottom:clamp(72px,9vw,112px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .roi-head p{margin-top:18px;max-width:46ch;color:var(--slate);font-size:15.5px;line-height:1.7}
+  .roi-panel{margin-top:48px;background:var(--ink-2);border:1px solid var(--line-dark);border-radius:18px;padding:clamp(28px,4vw,44px);color:#fff}
+  .roi-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .roi-outputs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px;padding-top:32px;border-top:1px solid var(--line-dark)}
+  .roi-num{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.01em}
+  .roi-stat--highlight .roi-num{color:var(--pulse)}
+  .roi-label{margin-top:6px;font-family:var(--mono);font-size:12px;color:var(--fog)}
+  .roi-note{margin-top:28px;font-size:12.5px;color:var(--fog);line-height:1.6;max-width:64ch}
+  .roi-cta{margin-top:24px;display:inline-block}
+
+  /* ---------- RISK FACTORS ---------- */
+  .risk-factors{background:var(--ink);color:#fff;padding-top:clamp(72px,9vw,112px);padding-bottom:clamp(72px,9vw,112px)}
+  .risk-factors h2{color:#fff;margin-top:18px;max-width:24ch}
+  .risk-factors-sub{margin-top:18px;max-width:54ch;color:var(--fog);font-size:15.5px;line-height:1.7}
+  .risk-bars{margin-top:48px;display:flex;flex-direction:column;gap:22px}
+  .risk-bar-row{display:grid;grid-template-columns:200px 1fr 56px;align-items:center;gap:18px}
+  .risk-bar-label{font-family:var(--mono);font-size:13px;color:var(--fog)}
+  .risk-bar-track{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+  .risk-bar-fill{height:100%;border-radius:6px;background:var(--pulse)}
+  .risk-bar-fill--calm{background:var(--calm)}
+  .risk-bar-value{font-family:var(--mono);font-size:13px;font-weight:600;text-align:right}
+  .risk-factors-note{margin-top:28px;font-size:12.5px;color:var(--fog);border-top:1px solid var(--line-dark);padding-top:18px}
+
+  /* ---------- TRUST ---------- */
+  .trust{background:var(--ink);color:#fff;padding-top:clamp(72px,9vw,112px);padding-bottom:clamp(72px,9vw,112px)}
+  .trust h2{color:#fff;margin-top:18px;max-width:26ch}
+  .trust-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px}
+  .stat-num{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.4vw,52px);letter-spacing:-.01em}
+  .stat-num.c-pulse{color:var(--pulse)}
+  .stat-num.c-calm{color:var(--calm)}
+  .stat-label{margin-top:8px;font-family:var(--mono);font-size:12.5px;color:var(--fog);letter-spacing:.02em}
+  .trust-industries{
+    margin-top:56px;padding-top:32px;border-top:1px solid var(--line-dark);
+    display:flex;flex-wrap:wrap;gap:28px;align-items:center;
+    font-family:var(--mono);font-size:12.5px;color:var(--fog);letter-spacing:.04em;text-transform:uppercase;
+  }
+
+  /* ---------- CASES ---------- */
+  .cases{background:var(--mist);padding-top:clamp(80px,10vw,128px);padding-bottom:clamp(80px,10vw,128px)}
+  .cases-head{margin-bottom:48px;max-width:46ch}
+  .cases-head h2{margin-top:18px}
+  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .case-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column}
+  .quote-mark{font-family:var(--display);font-size:40px;color:var(--pulse);line-height:.6;margin-bottom:4px}
+  .case-card blockquote{font-family:var(--display);font-weight:500;font-size:16.5px;line-height:1.45;letter-spacing:-.005em;flex:1}
+  .case-attr{margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--slate)}
+  .case-stats{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+  .case-num{display:block;font-family:var(--display);font-weight:700;font-size:19px;color:var(--pulse-text)}
+  .case-label{display:block;font-family:var(--mono);font-size:11px;color:var(--slate);margin-top:2px}
+
+  /* ---------- WHY DATAPEOPLE ---------- */
+  .why{background:var(--paper);padding-top:clamp(80px,10vw,128px);padding-bottom:clamp(80px,10vw,128px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .why-head{max-width:50ch;margin-bottom:48px}
+  .why-head h2{margin-top:18px}
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 48px}
+  .why-item h3{font-family:var(--display);font-weight:600;font-size:18px;margin-bottom:10px;letter-spacing:-.005em}
+  .why-item p{color:var(--slate);font-size:14.5px;line-height:1.65;max-width:40ch}
+
+  /* ---------- CTA / FORM ---------- */
+  .cta{background:var(--ink);color:#fff;padding-top:clamp(80px,10vw,128px);padding-bottom:clamp(80px,10vw,128px)}
+  .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .cta h2{color:#fff;margin-top:18px;max-width:18ch}
+  .cta-copy p{margin-top:18px;color:var(--fog);font-size:15.5px;line-height:1.7;max-width:34ch}
+  .cta-note{margin-top:28px;font-family:var(--mono);font-size:12.5px;color:var(--fog)}
+  .cta-price{margin-top:20px;font-family:var(--mono);font-size:13px;color:var(--fog)}
+  .cta-price span{color:#fff;font-weight:600}
+  .cta-secondary-actions{margin-top:20px}
+  .cta-secondary-actions button{background:none;border:none;cursor:pointer;padding:0}
+
+  .form-panel{background:var(--ink-2);border:1px solid var(--line-dark);border-radius:16px;padding:clamp(28px,4vw,40px)}
+  .form-intro{margin-bottom:22px;font-size:14.5px;color:var(--fog);line-height:1.6}
+  .field{margin-bottom:20px}
+  .field label{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--fog);margin-bottom:9px}
+  .field input{
+    width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line-dark);border-radius:8px;
+    color:#fff;padding:13px 14px;font-size:14.5px;transition:border-color .15s ease,background .15s ease;
+  }
+  .field input::placeholder{color:#5d6175}
+  .field input:focus{border-color:var(--calm);background:rgba(255,255,255,.06)}
+  .form-submit{
+    width:100%;margin-top:8px;font-family:var(--mono);font-weight:600;font-size:14px;
+    background:var(--pulse);color:var(--ink);border:none;border-radius:9px;padding:15px;cursor:pointer;
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .form-submit:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--pulse-dim)}
+  .form-note{margin-top:14px;font-size:12px;color:var(--fog);text-align:center}
+  .form-error{display:none;margin-top:14px;font-size:12.5px;color:var(--pulse);text-align:center}
+  .form-error.is-shown{display:block}
+
+  .form-success{display:none;text-align:center;padding:28px 8px}
+  .form-success .check{
+    width:44px;height:44px;border-radius:50%;background:var(--calm-dim);color:var(--calm);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:20px;
+  }
+  .form-success h3{font-family:var(--display);font-size:19px;font-weight:600;margin-bottom:10px}
+  .form-success p{color:var(--fog);font-size:14px;line-height:1.6}
+  .form-panel.is-sent .field,
+  .form-panel.is-sent .form-submit,
+  .form-panel.is-sent .form-note{display:none}
+  .form-panel.is-sent .form-success{display:block}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);border-top:1px solid var(--line-dark);padding-top:32px;padding-bottom:32px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .footer-tag{font-family:var(--mono);font-size:12.5px;color:var(--fog)}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.is-visible{opacity:1;transform:translateY(0)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:880px){
+    .benefit-grid{grid-template-columns:1fr}
+    .trust-stats{grid-template-columns:1fr;gap:28px}
+    .inaction-grid{grid-template-columns:1fr;gap:28px}
+    .cta-grid{grid-template-columns:1fr;gap:40px}
+    .hero h1{max-width:none}
+    .roi-inputs{grid-template-columns:1fr}
+    .roi-outputs{grid-template-columns:1fr;gap:18px}
+    .risk-bar-row{grid-template-columns:120px 1fr 44px;gap:12px}
+    .case-grid{grid-template-columns:1fr}
+    .why-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .nav-cta{padding:9px 14px;font-size:12px}
+    .nav-link{display:none}
+    .pulse-row{gap:3px}
+    .dot{max-width:6px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .hero h1 .line span,.hero-scenario,.hero-eyebrow,.hero-sub,.hero-fit,.hero-actions,.hero-stats,.hero-integrations,.pulse-wrap{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo"><img src="assets/datapeople-logo.png" alt="" class="logo-mark">Data People</a>
+    <a href="#roi" class="nav-link">ROI-калькулятор</a>
+    <a href="#cta" class="nav-cta">Оставить заявку</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="hero-scenario">Пятница, 18:00. Два ключевых разработчика подали заявления. Вы узнали последним.</p>
+    <p class="hero-eyebrow eyebrow">HR-аналитика для крупного бизнеса</p>
+    <h1>
+      <span class="line"><span>Узнайте, какие команды</span></span>
+      <span class="line"><span>в зоне риска — <span class="accent">пока не поздно</span>.</span></span>
+    </h1>
+    <p class="hero-sub">DataPeople еженедельно показывает, какие отделы, грейды и юрлица холдинга входят в зону риска по увольнениям и выгоранию — с точностью 84% на горизонте 90 дней. И сразу — что с этим делать.</p>
+    <p class="hero-fit">Создан для компаний с тысячами сотрудников и сложной структурой</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary">Оставить заявку</a>
+      <a href="#roi" class="link-secondary">Посчитать свою текучку в рублях ↓</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-num">84%</span><span class="hero-stat-label">точность прогноза, 90 дней</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">−34%</span><span class="hero-stat-label">текучести за 6 месяцев</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">2 недели</span><span class="hero-stat-label">до первых результатов</span></div>
+    </div>
+
+    <div class="pulse-wrap">
+      <div class="pulse">
+        <div class="pulse-row" id="pulseRow" role="img" aria-label="Визуализация: большинство отделов стабильны, несколько — в зоне риска"></div>
+      </div>
+      <p class="pulse-caption">Так выглядит компания в DataPeople — у вас будут конкретные отделы, грейды и реальные цифры.</p>
+    </div>
+
+    <div class="hero-integrations">
+      <span class="hero-integrations-label">Без миграции данных, подключаем:</span>
+      <div class="integration-chips">
+        <span class="chip">1С:ЗУП</span><span class="chip">SAP HR</span><span class="chip">Битрикс24</span><span class="chip">Slack</span><span class="chip">Почта</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="roi-calc" id="roi">
+  <div class="wrap">
+    <div class="roi-head reveal">
+      <p class="head-eyebrow eyebrow">Сколько вы теряете</p>
+      <h2>Посчитайте свою текучку в рублях — за 10 секунд</h2>
+      <p>Три числа о вашей компании — и вы увидите разницу между «как сейчас» и «с DataPeople» в деньгах, а не в графиках.</p>
+    </div>
+
+    <div class="roi-panel reveal">
+      <div class="roi-inputs">
+        <div class="field">
+          <label for="roi-headcount">Сотрудников</label>
+          <input id="roi-headcount" type="number" inputmode="numeric" min="1" value="2000">
+        </div>
+        <div class="field">
+          <label for="roi-salary">Средняя зарплата, ₽/мес</label>
+          <input id="roi-salary" type="number" inputmode="numeric" min="1" value="90000">
+        </div>
+        <div class="field">
+          <label for="roi-turnover">Текучесть в год, %</label>
+          <input id="roi-turnover" type="number" inputmode="numeric" min="0" max="100" value="12">
+        </div>
+      </div>
+
+      <div class="roi-outputs">
+        <div class="roi-stat">
+          <div class="roi-num" id="roiLoss">—</div>
+          <div class="roi-label">теряете на текучке в год</div>
+        </div>
+        <div class="roi-stat">
+          <div class="roi-num" id="roiCost">—</div>
+          <div class="roi-label">стоимость DataPeople в год</div>
+        </div>
+        <div class="roi-stat roi-stat--highlight">
+          <div class="roi-num" id="roiSave">—</div>
+          <div class="roi-label">экономия в первый год</div>
+        </div>
+      </div>
+
+      <p class="roi-note">Расчёт: стоимость замены сотрудника — 7,5 средних окладов (наём, онбординг, потеря продуктивности на старте); среднее снижение текучки у клиентов, которые следуют рекомендациям DataPeople — 34% за 6 месяцев; цена DataPeople — от 350 ₽/сотрудник/мес. Это оценка по усреднённым данным наших клиентов, а не гарантия.</p>
+
+      <a href="#cta" class="btn-primary roi-cta">Узнать точный расчёт для своей компании</a>
+    </div>
+  </div>
+</section>
+
+<section class="benefits" id="benefits">
+  <div class="wrap">
+    <div class="benefits-head reveal">
+      <h2>От «кажется, кто-то недоволен» — к цифрам</h2>
+      <p>Четыре вещи, которые DataPeople меняет в работе с людьми — и которые видно уже через две недели.</p>
+    </div>
+
+    <div class="benefit-grid">
+      <article class="benefit-card reveal">
+        <svg class="benefit-icon" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 24 L12 16 L17 20 L24 11"/>
+          <path d="M24 11 L24 18 M24 11 L17 11" stroke-dasharray="0"/>
+          <path d="M24 11 L30 7" stroke-dasharray="3 3"/>
+          <circle cx="30" cy="7" r="2.4" fill="currentColor" stroke="none"/>
+        </svg>
+        <h3>Зоны риска по отделам</h3>
+        <p>Модель находит отделы, грейды и команды с растущим риском оттока — по десяткам сигналов, без указания на конкретного человека.</p>
+        <span class="benefit-metric">84% точность, 90 дней</span>
+      </article>
+
+      <article class="benefit-card reveal">
+        <svg class="benefit-icon" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 28 V18 M16 28 V11 M25 28 V21"/>
+          <path d="M3 28 H30"/>
+          <circle cx="16" cy="11" r="2.6" fill="currentColor" stroke="none"/>
+        </svg>
+        <h3>Экономия на текучке</h3>
+        <p>Замена одного специалиста стоит компании 6–9 его месячных зарплат — наём, онбординг, потеря продуктивности. Клиенты, которые следуют рекомендациям DataPeople, снижают текучку в среднем на 34% за полгода.</p>
+        <span class="benefit-metric">−34% текучести за 6 месяцев</span>
+      </article>
+
+      <article class="benefit-card reveal">
+        <svg class="benefit-icon" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="6" width="24" height="22" rx="2.5"/>
+          <path d="M5 14 H29 M13 14 V28"/>
+        </svg>
+        <h3>Рекомендации, а не догадки</h3>
+        <p>На каждый отдел в зоне риска — 3–5 конкретных действий: пересмотр нагрузки, разговор с руководителем, изменение условий. Не «вот графики», а «вот что делать в понедельник утром».</p>
+        <span class="benefit-metric">3–5 действий на зону риска</span>
+      </article>
+
+      <article class="benefit-card reveal">
+        <svg class="benefit-icon" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="17" r="4"/>
+          <circle cx="26" cy="17" r="4"/>
+          <path d="M12 17 H22"/>
+        </svg>
+        <h3>Без миграции данных</h3>
+        <p>Подключается к 1С:ЗУП и SAP HR за 3 дня, настройка моделей — неделя, калибровка — 3–4 дня. Первые результаты — без участия ИТ-отдела.</p>
+        <span class="benefit-metric">2 недели до первых результатов</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="risk-factors" id="risk-factors">
+  <div class="wrap">
+    <p class="head-eyebrow eyebrow on-dark reveal">Самый просматриваемый экран в продукте</p>
+    <h2 class="reveal">Не просто «кто уходит» — а почему</h2>
+    <p class="risk-factors-sub reveal">По каждой зоне риска DataPeople показывает причины — в процентах, по конкретной компании, а не по рынку в среднем. Это экран, который HR-директора чаще всего показывают руководству.</p>
+
+    <div class="risk-bars reveal">
+      <div class="risk-bar-row">
+        <span class="risk-bar-label">Переработки</span>
+        <div class="risk-bar-track"><div class="risk-bar-fill" style="width:42%"></div></div>
+        <span class="risk-bar-value">42%</span>
+      </div>
+      <div class="risk-bar-row">
+        <span class="risk-bar-label">Зарплата ниже рынка</span>
+        <div class="risk-bar-track"><div class="risk-bar-fill" style="width:38%"></div></div>
+        <span class="risk-bar-value">38%</span>
+      </div>
+      <div class="risk-bar-row">
+        <span class="risk-bar-label">Нет карьерного роста</span>
+        <div class="risk-bar-track"><div class="risk-bar-fill risk-bar-fill--calm" style="width:27%"></div></div>
+        <span class="risk-bar-value">27%</span>
+      </div>
+      <div class="risk-bar-row">
+        <span class="risk-bar-label">Конфликт с руководителем</span>
+        <div class="risk-bar-track"><div class="risk-bar-fill risk-bar-fill--calm" style="width:19%"></div></div>
+        <span class="risk-bar-value">19%</span>
+      </div>
+    </div>
+    <p class="risk-factors-note reveal">Пример на анонимизированных данных одного из клиентов. В вашем продукте — ваши реальные причины.</p>
+  </div>
+</section>
+
+<section class="inaction" id="inaction">
+  <div class="wrap">
+    <div class="inaction-grid">
+      <img src="images/team-dashboard.png" alt="Команда HR-специалистов у экрана с дашбордом DataPeople — на экране виден логотип DataPeople" class="inaction-img reveal" loading="lazy">
+      <div class="inaction-copy reveal">
+        <p class="head-eyebrow eyebrow">Экран «Факторы риска» в деле</p>
+        <h2>Так выглядит разбор зон риска каждую неделю</h2>
+        <p>Не отдельный отчёт раз в квартал, а общий экран, на который смотрит вся команда — с отделами, причинами и конкретными действиями.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap">
+    <p class="head-eyebrow eyebrow on-dark reveal">Нам доверяют</p>
+    <h2 class="reveal">78 крупных компаний уже видят то, что раньше замечали постфактум</h2>
+
+    <div class="trust-stats">
+      <div class="reveal">
+        <div class="stat-num">78</div>
+        <div class="stat-label">клиентов, 14 — enterprise 5000+</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-num c-calm">×6</div>
+        <div class="stat-label">средний ROI клиентов за год</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-num c-pulse">72</div>
+        <div class="stat-label">NPS — выше среднего по рынку HR-tech</div>
+      </div>
+    </div>
+
+    <div class="trust-industries reveal">
+      <span>Металлургия</span><span>Логистика</span><span>Финансы</span><span>Фарма</span><span>Ритейл</span><span>Производство</span>
+    </div>
+  </div>
+</section>
+
+<section class="cases" id="cases">
+  <div class="wrap">
+    <div class="cases-head reveal">
+      <p class="head-eyebrow eyebrow">Кейсы</p>
+      <h2>Что произошло после внедрения — в цифрах</h2>
+    </div>
+
+    <div class="case-grid">
+      <article class="case-card reveal">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <blockquote>Мы видели, что текучка растёт, но не понимали, где горит. DataPeople показал конкретные отделы в зоне риска — мы успели среагировать.</blockquote>
+        <p class="case-attr">Промышленный холдинг · 12 000+ сотрудников</p>
+        <div class="case-stats">
+          <div><span class="case-num">18%→11%</span><span class="case-label">текучесть за 8 месяцев</span></div>
+          <div><span class="case-num">47 млн ₽</span><span class="case-label">экономия</span></div>
+        </div>
+      </article>
+
+      <article class="case-card reveal">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <blockquote>Если бы DataPeople был у нас полгода назад, мы бы это предотвратили.</blockquote>
+        <p class="case-attr">Крупная страховая компания · команда андеррайтинга и колл-центра</p>
+        <div class="case-stats">
+          <div><span class="case-num">23%</span><span class="case-label">команды в зоне выгорания — найдено вовремя</span></div>
+          <div><span class="case-num">8 млн ₽</span><span class="case-label">потерь предотвращено</span></div>
+        </div>
+      </article>
+
+      <article class="case-card reveal">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <blockquote>Подключились без отдельного ИТ-проекта — первые результаты увидели в первую неделю.</blockquote>
+        <p class="case-attr">Средний бизнес · ритейл</p>
+        <div class="case-stats">
+          <div><span class="case-num">2 недели</span><span class="case-label">до первых результатов</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="why-head reveal">
+      <p class="head-eyebrow eyebrow">Почему DataPeople</p>
+      <h2>Создан для российского крупного бизнеса — не адаптирован под него</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <h3>Данные остаются в России</h3>
+        <p>Серверы и обработка — на территории РФ. Подходит для компаний, которым закон не разрешает хранить кадровые данные за рубежом.</p>
+      </div>
+      <div class="why-item reveal">
+        <h3>Модель обучена на российском поведении</h3>
+        <p>84% точности прогноза — потому что модель видела, как увольняются именно российские сотрудники, а не усреднённый западный рынок.</p>
+      </div>
+      <div class="why-item reveal">
+        <h3>1С:ЗУП — нативно, не через костыли</h3>
+        <p>Двусторонняя интеграция с 1С:ЗУП и SAP HR — у большинства наших клиентов 1С это основная HR-система.</p>
+      </div>
+      <div class="why-item reveal">
+        <h3>Цена без сюрпризов</h3>
+        <p>От 350 ₽ за сотрудника в месяц. Видно сразу, без звонка «отправим расчёт на почту».</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="wrap">
+    <div class="cta-grid">
+      <div class="cta-copy reveal">
+        <p class="head-eyebrow eyebrow on-dark">Начать</p>
+        <h2>Покажем DataPeople на ваших данных</h2>
+        <p>20 минут, чтобы увидеть, какие отделы в вашей компании в зоне риска прямо сейчас.</p>
+        <p class="cta-note">Без долгих циклов продаж — ответим в течение рабочего дня. На встрече показываем живой продукт, не слайды.</p>
+        <p class="cta-price">От <span>350 ₽</span> за сотрудника в месяц — без скрытых платежей.</p>
+        <div class="cta-secondary-actions">
+          <button type="button" class="link-secondary" id="pdfIntentBtn">Скачать бизнес-кейс для руководства ↓</button>
+        </div>
+      </div>
+
+      <div class="form-panel reveal" id="formPanel">
+        <p class="form-intro" id="formIntro">Оставьте контакты — подготовим демо на ваших данных.</p>
+        <form id="leadForm" action="https://formspree.io/f/mdarodbv" method="POST">
+          <input type="hidden" name="intent" id="f-intent" value="Демо на данных компании">
+          <input type="hidden" name="Сотрудников (калькулятор)" id="f-roi-headcount">
+          <input type="hidden" name="Средняя зарплата ₽/мес (калькулятор)" id="f-roi-salary">
+          <input type="hidden" name="Текучесть % (калькулятор)" id="f-roi-turnover">
+          <input type="hidden" name="Потери на текучке в год (калькулятор)" id="f-roi-loss">
+          <input type="hidden" name="Стоимость DataPeople в год (калькулятор)" id="f-roi-cost">
+          <input type="hidden" name="Экономия в первый год (калькулятор)" id="f-roi-save">
+          <div class="field">
+            <label for="f-name">Имя</label>
+            <input id="f-name" name="name" type="text" placeholder="Иван Иванов" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="f-email">Рабочая почта</label>
+            <input id="f-email" name="email" type="email" placeholder="you@company.ru" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="f-company">Компания</label>
+            <input id="f-company" name="company" type="text" placeholder="Название компании" required autocomplete="organization">
+          </div>
+          <button type="submit" class="form-submit" id="formSubmitBtn">Оставить заявку</button>
+          <p class="form-error" id="formError">Не получилось отправить. Проверьте соединение и попробуйте ещё раз.</p>
+          <p class="form-note">Отправляя форму, вы соглашаетесь на обработку данных.</p>
+        </form>
+
+        <div class="form-success">
+          <div class="check" aria-hidden="true">✓</div>
+          <h3>Заявка получена</h3>
+          <p>Мы свяжемся с вами в течение рабочего дня и подготовим демо на ваших данных.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logo"><img src="assets/datapeople-logo.png" alt="" class="logo-mark">Data People</a>
+    <p class="footer-tag">© 2026 Data People · Сделано для тех, кто отвечает за людей</p>
+  </div>
+</footer>
+
+<script>
+  // --- Pulse visualization: a workforce made of dots, mostly calm, a few flagged ---
+  (function(){
+    var TOTAL = 56;
+    var riskMain = 11;
+    var calmMain = 41;
+    var row = document.getElementById('pulseRow');
+    var frag = document.createDocumentFragment();
+
+    for (var i = 0; i < TOTAL; i++) {
+      var dot = document.createElement('span');
+      var cls = 'dot';
+      if (i === riskMain) {
+        cls += ' dot--risk dot--risk-main';
+        dot.title = 'Риск ухода: 82%';
+      } else if (i === calmMain) {
+        cls += ' dot--calm dot--calm-main';
+        dot.title = 'Показатели в норме';
+      } else {
+        var roll = Math.random();
+        if (roll < 0.08) { cls += ' dot--risk'; dot.title = 'В зоне риска'; }
+        else if (roll < 0.14) { cls += ' dot--calm'; }
+      }
+      dot.className = cls;
+      dot.style.animationDelay = (Math.random() * 1.6).toFixed(2) + 's';
+      frag.appendChild(dot);
+      row.appendChild(frag);
+    }
+
+    function placeCallouts(){
+      var dots = row.querySelectorAll('.dot');
+      var rowRect = row.getBoundingClientRect();
+      [
+        ['risk', riskMain, 'Риск ухода', '82%'],
+        ['calm', calmMain, 'Стабилен', null]
+      ].forEach(function(cfg){
+        var dotRect = dots[cfg[1]].getBoundingClientRect();
+        var left = dotRect.left - rowRect.left + dotRect.width / 2;
+        var el = document.createElement('div');
+        el.className = 'pulse-callout pulse-callout--' + cfg[0];
+        el.style.left = left + 'px';
+        el.innerHTML = '<span class="pulse-callout-tag">' + cfg[2] + (cfg[3] ? ' · ' + cfg[3] : '') + '</span>';
+        row.parentElement.appendChild(el);
+      });
+    }
+    placeCallouts();
+  })();
+
+  // --- Scroll reveal ---
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function(el){ el.classList.add('is-visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry, i){
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = (i % 4) * 70 + 'ms';
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    els.forEach(function(el){ io.observe(el); });
+  })();
+
+  // --- ROI calculator: leavers x replacement cost, minus DataPeople cost ---
+  (function(){
+    var headcountEl = document.getElementById('roi-headcount');
+    var salaryEl = document.getElementById('roi-salary');
+    var turnoverEl = document.getElementById('roi-turnover');
+    var lossEl = document.getElementById('roiLoss');
+    var costEl = document.getElementById('roiCost');
+    var saveEl = document.getElementById('roiSave');
+    var fHeadcount = document.getElementById('f-roi-headcount');
+    var fSalary = document.getElementById('f-roi-salary');
+    var fTurnover = document.getElementById('f-roi-turnover');
+    var fLoss = document.getElementById('f-roi-loss');
+    var fCost = document.getElementById('f-roi-cost');
+    var fSave = document.getElementById('f-roi-save');
+    if (!headcountEl) return;
+
+    var REPLACEMENT_SALARIES = 7.5; // месячных окладов на замену сотрудника (диапазон 6-9)
+    var DP_PRICE_PER_MONTH = 350; // руб. за сотрудника в месяц
+    var TURNOVER_REDUCTION = 0.34; // снижение текучки у клиентов, которые следуют рекомендациям
+
+    function formatRub(n){
+      return Math.round(n).toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function calc(){
+      var headcount = Math.max(0, parseFloat(headcountEl.value) || 0);
+      var salary = Math.max(0, parseFloat(salaryEl.value) || 0);
+      var turnover = Math.max(0, Math.min(100, parseFloat(turnoverEl.value) || 0)) / 100;
+
+      var leavers = headcount * turnover;
+      var replacementCost = salary * REPLACEMENT_SALARIES;
+      var annualLoss = leavers * replacementCost;
+      var dpCost = headcount * DP_PRICE_PER_MONTH * 12;
+      var savings = annualLoss * TURNOVER_REDUCTION - dpCost;
+
+      lossEl.textContent = formatRub(annualLoss);
+      costEl.textContent = formatRub(dpCost);
+      saveEl.textContent = (savings < 0 ? '−' : '') + formatRub(Math.abs(savings));
+
+      fHeadcount.value = headcount;
+      fSalary.value = salary;
+      fTurnover.value = turnoverEl.value;
+      fLoss.value = formatRub(annualLoss);
+      fCost.value = formatRub(dpCost);
+      fSave.value = (savings < 0 ? '−' : '') + formatRub(Math.abs(savings));
+    }
+
+    [headcountEl, salaryEl, turnoverEl].forEach(function(el){
+      el.addEventListener('input', calc);
+    });
+    calc();
+  })();
+
+  // --- "Скачать бизнес-кейс" intent: same form, different framing for the CFO/CEO reader ---
+  (function(){
+    var pdfBtn = document.getElementById('pdfIntentBtn');
+    var formIntro = document.getElementById('formIntro');
+    var formSubmitBtn = document.getElementById('formSubmitBtn');
+    var nameField = document.getElementById('f-name');
+    if (!pdfBtn) return;
+
+    pdfBtn.addEventListener('click', function(){
+      formIntro.textContent = 'Оставьте контакты — пришлём PDF с ROI-расчётом и кейсами на вашу рабочую почту, чтобы переслать руководству.';
+      formSubmitBtn.textContent = 'Получить PDF';
+      document.getElementById('f-intent').value = 'PDF-бизнес-кейс для руководства';
+      document.getElementById('formPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      nameField.focus();
+    });
+  })();
+
+  // --- Lead form: submit to Formspree via fetch, no page reload ---
+  (function(){
+    var form = document.getElementById('leadForm');
+    var panel = document.getElementById('formPanel');
+    var submitBtn = document.getElementById('formSubmitBtn');
+    var errorEl = document.getElementById('formError');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!form.checkValidity()) return;
+
+      var submitLabel = submitBtn.textContent;
+      errorEl.classList.remove('is-shown');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправляем…';
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      }).then(function(res){
+        if (res.ok) {
+          panel.classList.add('is-sent');
+        } else {
+          throw new Error('Formspree error: ' + res.status);
+        }
+      }).catch(function(){
+        errorEl.classList.add('is-shown');
+      }).finally(function(){
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitLabel;
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
